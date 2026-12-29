@@ -3,8 +3,8 @@ package com.rosejohnson.godweapons;
 import com.rosejohnson.godweapons.gameplay.AbilityCatalog;
 import net.minecraft.core.registries.Registries;
 import net.minecraft.network.chat.Component;
+import net.minecraft.resources.Identifier;
 import net.minecraft.resources.ResourceKey;
-import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.CreativeModeTab;
 import net.minecraft.world.item.CreativeModeTabs;
 import net.minecraft.world.item.Item;
@@ -44,7 +44,7 @@ public final class GodWeapons {
         for (AbilityCatalog.Ability ability : AbilityCatalog.ALL) {
             ResourceKey<Item> itemKey = ResourceKey.create(
                     Registries.ITEM,
-                    ResourceLocation.fromNamespaceAndPath(MOD_ID, ability.itemId()));
+                    Identifier.fromNamespaceAndPath(MOD_ID, ability.itemId()));
             result.add(ITEMS.register(ability.itemId(),
                     () -> new Item(new Item.Properties().setId(itemKey).stacksTo(1))));
         }
