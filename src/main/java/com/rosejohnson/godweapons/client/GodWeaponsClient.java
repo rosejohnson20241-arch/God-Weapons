@@ -5,7 +5,6 @@ import com.rosejohnson.godweapons.client.screen.AbilityMenuScreen;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
-import net.minecraft.network.chat.Component;
 import net.minecraft.world.item.ItemStack;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.SubscribeEvent;
@@ -33,7 +32,6 @@ public final class GodWeaponsClient {
             ItemStack held = mc.player.getMainHandItem();
             int staff = GodWeapons.staffId(held.getItem());
             if (staff >= 0) mc.setScreenAndShow(new AbilityMenuScreen(staff));
-            else mc.player.displayClientMessage(Component.literal("Hold one of the 20 God Weapons staffs to open its spell menu."), true);
         }
     }
 }
