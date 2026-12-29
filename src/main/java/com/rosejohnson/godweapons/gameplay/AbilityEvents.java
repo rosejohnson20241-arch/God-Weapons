@@ -23,12 +23,11 @@ public final class AbilityEvents {
         if (event.getLevel().isClientSide()) return;
         Player player = event.getEntity();
         ItemStack held = event.getItemStack();
-        int staff = held.is(GodWeapons.FIRE_STAFF.get()) ? 0 : held.is(GodWeapons.GRAVITY_STAFF.get()) ? 1 :
-                held.is(GodWeapons.DESTRUCTION_STAFF.get()) ? 2 : held.is(GodWeapons.ICE_STAFF.get()) ? 3 :
-                held.is(GodWeapons.SWORD_STAFF.get()) ? 4 : -1;
+        int staff = GodWeapons.staffId(held.getItem());
         if (staff < 0 || !(player instanceof ServerPlayer serverPlayer)) return;
-        int id = serverPlayer.getPersistentData().getInt("godweapons_selected_ability");
-        if (AbilityCatalog.staffFor(id) != staff) id = staff * 4;
+        // Every staff is permanently paired with exactly one signature ability.
+        int id = staff;
+        serverPlayer.getPersistentData().putInt("godweapons_selected_ability", id);
         cast(serverPlayer, id);
         event.setCanceled(true);
     }
