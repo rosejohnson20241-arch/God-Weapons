@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  M",
+    " BR",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:iron_sword"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "R": {
+      "item": "minecraft:ender_pearl"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "godweapons:sword_rain_staff",
+    "count": 1
+  }
+}
