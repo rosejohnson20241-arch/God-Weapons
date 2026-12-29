@@ -1,0 +1,1 @@
+{"type":"minecraft:crafting_shaped","pattern":["  B"," AI","I  "],"key":{"B":{"item":"minecraft:blue_ice"},"A":{"item":"minecraft:packed_ice"},"I":{"item":"minecraft:stick"}},"result":{"id":"godweapons:ice_staff","count":1}}
