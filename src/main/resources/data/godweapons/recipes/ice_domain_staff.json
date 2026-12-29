@@ -1,0 +1,26 @@
+{
+  "type": "minecraft:crafting_shaped",
+  "pattern": [
+    "  M",
+    " BR",
+    " S "
+  ],
+  "key": {
+    "M": {
+      "item": "minecraft:packed_ice"
+    },
+    "B": {
+      "item": "minecraft:blaze_rod"
+    },
+    "R": {
+      "item": "minecraft:ender_pearl"
+    },
+    "S": {
+      "item": "minecraft:stick"
+    }
+  },
+  "result": {
+    "id": "godweapons:ice_domain_staff",
+    "count": 1
+  }
+}
