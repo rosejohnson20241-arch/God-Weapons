@@ -33,7 +33,7 @@ public final class AbilityEvents {
     }
 
     private static void cast(ServerPlayer player, int id) {
-        ServerLevel level = player.serverLevel();
+        ServerLevel level = player.level();
         Vec3 look = player.getLookAngle().normalize();
         Vec3 origin = player.getEyePosition();
         Vec3 center = origin.add(look.scale(8));
@@ -66,12 +66,11 @@ public final class AbilityEvents {
             else if (id == 3 || id == 16 || id == 17 || id == 18) target.setDeltaMovement(target.getDeltaMovement().add(0, 0.9, 0));
             target.hurt(player.damageSources().indirectMagic(player, player), damage);
             if (id == 12 || id == 13 || id == 14 || id == 15) target.setTicksFrozen(Math.min(target.getTicksFrozen() + 100, 400));
-            target.hurtMarked = true;
         }
         if (id == 1 || id == 12) {
             level.sendParticles(particle, player.getX(), player.getY() + 0.1, player.getZ(), 120, 7, 0.4, 7, 0.015);
         }
-        player.getCooldowns().addCooldown(player.getMainHandItem().getItem(), id == 1 || id == 6 || id == 9 || id == 19 ? 160 : 55);
-        player.displayClientMessage(net.minecraft.network.chat.Component.literal("§b✦ " + AbilityCatalog.name(id) + " unleashed!"), true);
+        player.getCooldowns().addCooldown(player.getMainHandItem(), id == 1 || id == 6 || id == 9 || id == 19 ? 160 : 55);
+        player.sendSystemMessage(net.minecraft.network.chat.Component.literal("§b✦ " + AbilityCatalog.name(id) + " unleashed!"), true);
     }
 }
