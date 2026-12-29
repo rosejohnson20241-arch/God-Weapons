@@ -7,7 +7,6 @@ import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.Screen;
 import net.minecraft.network.chat.Component;
 import net.neoforged.neoforge.network.PacketDistributor;
-
 import java.util.List;
 
 public final class AbilityMenuScreen extends Screen {
@@ -19,32 +18,24 @@ public final class AbilityMenuScreen extends Screen {
         List.of("Sword Rain", "Heaven's Arsenal", "Blade Storm", "Divine Execution")
     );
     private final int staff;
-    public AbilityMenuScreen(int staff) {
-        super(Component.translatable("screen.godweapons.ability_menu"));
-        this.staff = Math.max(0, Math.min(4, staff));
-    }
+    public AbilityMenuScreen(int staff) { super(Component.translatable("screen.godweapons.ability_menu")); this.staff = Math.max(0, Math.min(4, staff)); }
     @Override protected void init() {
-        int panelWidth = Math.min(340, width - 24);
-        int left = (width - panelWidth) / 2;
-        int top = (height - 174) / 2;
+        int panelWidth = Math.min(340, width - 24); int left = (width - panelWidth) / 2; int top = (height - 174) / 2;
         List<String> choices = GROUPS.get(staff);
         for (int i = 0; i < choices.size(); i++) {
-            final int abilityId = staff * 4 + i;
+            final int abilityId = staff * 4 + i; final String abilityName = choices.get(i);
             int y = top + 55 + i * 25;
-            addRenderableWidget(Button.builder(Component.literal(choices.get(i)), button -> {
+            addRenderableWidget(Button.builder(Component.literal(abilityName), button -> {
                 PacketDistributor.sendToServer(new SelectAbilityPayload(abilityId));
-                Minecraft.getInstance().player.displayClientMessage(Component.literal("§bSelected: " + choices.get(i) + " — right-click to cast"), true);
+                if (Minecraft.getInstance().player != null) Minecraft.getInstance().player.displayClientMessage(Component.literal("§bSelected: " + abilityName + " — right-click to cast"), true);
                 onClose();
             }).bounds(left + 18, y, panelWidth - 36, 21).build());
         }
-        addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose())
-                .bounds(width / 2 - 45, top + 160, 90, 20).build());
+        addRenderableWidget(Button.builder(Component.translatable("gui.done"), button -> onClose()).bounds(width / 2 - 45, top + 160, 90, 20).build());
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics, mouseX, mouseY, partialTick);
-        int panelWidth = Math.min(340, width - 24);
-        int left = (width - panelWidth) / 2;
-        int top = (height - 174) / 2;
+        int panelWidth = Math.min(340, width - 24); int left = (width - panelWidth) / 2; int top = (height - 174) / 2;
         graphics.fill(left - 2, top - 2, left + panelWidth + 2, top + 188, 0xEE101528);
         graphics.fill(left, top, left + panelWidth, top + 3, 0xFF55DDF5);
         graphics.drawCenteredString(font, title, width / 2, top + 12, 0xFFFFFFFF);
